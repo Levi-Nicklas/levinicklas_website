@@ -17,6 +17,7 @@ entries <- lapply(
   setNames(nm = names(collections)),
   function(id) read_collection(file.path("content", id))
 )
+home <- read_home("content/home/home.md")
 resume <- read_entry("content/resume/resume.md")
 
 collection_panels <- lapply(names(collections), function(id) {
@@ -25,16 +26,22 @@ collection_panels <- lapply(names(collections), function(id) {
 
 ui <- do.call(page_navbar, c(
   list(
-    title = "Levi",
+    title = tags$a(href = "#home", "Levi"),
     id = "page",
     window_title = "Levi",
+    header = tags$head(
+      tags$link(rel = "icon", href = "images/theme/corner.svg"),
+      includeCSS("www/style.css"),
+      includeScript("www/site.js")
+    ),
+    nav_panel("Home", value = "home", home_ui(home, names(collections))),
     nav_panel("Resume", value = "resume", entry_body(resume))
   ),
   unname(collection_panels)
 ))
 
 server <- function(input, output, session) {
-  pages <- c("resume", names(collections))
+  pages <- c("home", "resume", names(collections))
 
   # The URL hash is the source of truth: "#tech-blog" or "#tech-blog/my-post".
   route <- reactive(parse_route(session$clientData$url_hash, pages))
@@ -53,6 +60,7 @@ server <- function(input, output, session) {
   lapply(names(collections), function(id) {
     collection_server(
       id,
+      title = collections[[id]]$title,
       entries = entries[[id]],
       empty = collections[[id]]$empty,
       slug = reactive(if (route()$page == id) route()$slug)

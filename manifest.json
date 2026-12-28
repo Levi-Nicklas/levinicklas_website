@@ -894,13 +894,19 @@
   },
   "files": {
     "R/collection.R": {
-      "checksum": "7dc44270bad5640fac749c522cbebf25"
+      "checksum": "d6290e3a6f3ad43beda3ee77a17daf78"
     },
     "R/content.R": {
-      "checksum": "87ab2f286de2c182f2c87052beb08562"
+      "checksum": "2bb5f407c399d9bdf61a86d346646535"
+    },
+    "R/home.R": {
+      "checksum": "5da643a7d04d7186edac0262d14cab0d"
     },
     "app.R": {
-      "checksum": "4b4da01b8cbe46f38d80a10cc79551ac"
+      "checksum": "566a4bce9254e5c400a24528e91f120b"
+    },
+    "content/home/home.md": {
+      "checksum": "3866dae47bac959c98d5aeabff011e5a"
     },
     "content/movie-reviews/example-review.md": {
       "checksum": "e38176f92657818fe930b750e840d311"
@@ -917,8 +923,68 @@
     "content/tech-blog/example-post.md": {
       "checksum": "20ff7b287c12a5aad46f70b8fb1b71d0"
     },
+    "www/fonts/kings-LICENSE.txt": {
+      "checksum": "89d12a7145f605b4011c4bcc06179e96"
+    },
+    "www/fonts/kings.woff2": {
+      "checksum": "b3e0555a6c5968a35ed230ace59c4e15"
+    },
+    "www/fonts/noto-serif-LICENSE.txt": {
+      "checksum": "ead60c8cdf357c455cf69725c35c3b2d"
+    },
+    "www/fonts/noto-serif-italic.woff2": {
+      "checksum": "b7122ded07260c84821643fc16745f68"
+    },
+    "www/fonts/noto-serif.woff2": {
+      "checksum": "0651ffcaf3dc373937772d778c4857e1"
+    },
     "www/images/README.md": {
       "checksum": "ba9f575aa1b39be7c62331b82c5348b8"
+    },
+    "www/images/home/picture-1.svg": {
+      "checksum": "7a28bee7069735077dd568d51dff2acb"
+    },
+    "www/images/home/picture-2.svg": {
+      "checksum": "d87efc00c732052c267bbafcc2c27c2d"
+    },
+    "www/images/home/picture-3.svg": {
+      "checksum": "6187e9bded2d55c0032dcd2e43831ee3"
+    },
+    "www/images/home/portrait.svg": {
+      "checksum": "2258c8395aa789e49857eefbb826c1b5"
+    },
+    "www/images/theme/chart.svg": {
+      "checksum": "153d04a1b7d9e0fcb6c290e943b7d11c"
+    },
+    "www/images/theme/corner.svg": {
+      "checksum": "8835bb1b8950b6cabac755d3e6d29227"
+    },
+    "www/images/theme/stars-1.svg": {
+      "checksum": "9be3057d754210ed15b7a67924420ed6"
+    },
+    "www/images/theme/stars-2.svg": {
+      "checksum": "ecf879859b8a29427e04bf8fbf53c259"
+    },
+    "www/images/thumbnails/movie-reviews.svg": {
+      "checksum": "a95243383000351914a82e6afdbd4203"
+    },
+    "www/images/thumbnails/personal-blog.svg": {
+      "checksum": "95dfab243c4501cbb0b904ce73e1b8bc"
+    },
+    "www/images/thumbnails/projects.svg": {
+      "checksum": "4902bbf54a99ed6e4ae8124e47ba278d"
+    },
+    "www/images/thumbnails/resume.svg": {
+      "checksum": "883fe971fbdaacd7ddc36fc0fe03252e"
+    },
+    "www/images/thumbnails/tech-blog.svg": {
+      "checksum": "8c52a055bb3568e677f81f4c2f7ca6ad"
+    },
+    "www/site.js": {
+      "checksum": "82032dbf73faf3f35d32d6f2d9c557b9"
+    },
+    "www/style.css": {
+      "checksum": "86c46c309b4c454c6ce9fc0d8e147ba2"
     }
   },
   "users": null

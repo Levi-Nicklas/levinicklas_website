@@ -1,8 +1,7 @@
 # Reading Markdown files with a YAML header from content/.
 
-# Returns list(slug, title, date, summary, rating, link, html).
-# The slug is the file name without ".md" and becomes part of the URL.
-read_entry <- function(path) {
+# Splits a file into its header fields and its body, converted to HTML.
+read_markdown <- function(path) {
   lines <- readLines(path, encoding = "UTF-8", warn = FALSE)
   fences <- which(trimws(lines) == "---")
 
@@ -16,6 +15,26 @@ read_entry <- function(path) {
     stop(path, " needs a 'title' in its header.", call. = FALSE)
   }
 
+  body <- paste(lines[-seq_len(fences[2])], collapse = "\n")
+  list(meta = meta, html = commonmark::markdown_html(body, extensions = TRUE))
+}
+
+# Images are web addresses or files in www/. File names are case-sensitive on
+# the host even where they are not on your computer, so check them at startup.
+check_image <- function(image, path) {
+  if (!is.null(image) && !grepl("^https?://", image) &&
+      !basename(image) %in% list.files(file.path("www", dirname(image)))) {
+    stop(path, " uses the image '", image, "', which is not in www/.", call. = FALSE)
+  }
+  image
+}
+
+# Returns list(slug, title, date, summary, rating, link, thumbnail, html).
+# The slug is the file name without ".md" and becomes part of the URL.
+read_entry <- function(path) {
+  page <- read_markdown(path)
+  meta <- page$meta
+
   date <- as.Date(NA)
   if (!is.null(meta$date)) {
     date <- as.Date(as.character(meta$date), format = "%Y-%m-%d")
@@ -24,8 +43,6 @@ read_entry <- function(path) {
     }
   }
 
-  body <- paste(lines[-seq_len(fences[2])], collapse = "\n")
-
   list(
     slug = tools::file_path_sans_ext(basename(path)),
     title = as.character(meta$title),
@@ -33,7 +50,8 @@ read_entry <- function(path) {
     summary = meta$summary,
     rating = meta$rating,
     link = meta$link,
-    html = commonmark::markdown_html(body, extensions = TRUE)
+    thumbnail = check_image(meta$thumbnail, path),
+    html = page$html
   )
 }
 
@@ -46,6 +64,18 @@ read_collection <- function(dir) {
 
   dates <- vapply(entries, function(e) as.numeric(e$date), numeric(1))
   entries[order(dates, decreasing = TRUE, na.last = TRUE)]
+}
+
+# Reads the Home page: every header field, plus the intro as html.
+read_home <- function(path) {
+  page <- read_markdown(path)
+  home <- c(page$meta, html = page$html)
+
+  check_image(home$portrait$image, path)
+  for (item in c(home$pictures, home$links)) {
+    check_image(item$image, path)
+  }
+  home
 }
 
 # Turns "#tech-blog/my-post" into list(page = "tech-blog", slug = "my-post").

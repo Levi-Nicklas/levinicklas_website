@@ -14,7 +14,8 @@ fails <- function(expr) inherits(try(expr, silent = TRUE), "try-error")
 for (id in c("projects", "tech-blog", "movie-reviews", "personal-blog")) {
   read_collection(file.path("content", id))
 }
-read_entry("content/resume/resume.md")
+resume <- read_entry("content/resume/resume.md")
+home <- read_home("content/home/home.md")
 
 # Headers.
 entry <- read_entry(write_temp("---", "title: A", "date: 2026-01-02", "---", "**b**", "", "---", "end"))
@@ -23,6 +24,13 @@ stopifnot(grepl("<strong>b</strong>", entry$html), grepl("end", entry$html))
 stopifnot(fails(read_entry(write_temp("no header"))))
 stopifnot(fails(read_entry(write_temp("---", "date: 2026-01-02", "---"))))
 stopifnot(fails(read_entry(write_temp("---", "title: A", "date: Jan 2", "---"))))
+
+# Thumbnails.
+thumb <- function(image) read_entry(write_temp("---", "title: A", paste("thumbnail:", image), "---"))
+stopifnot(is.null(entry$thumbnail))
+stopifnot(thumb("images/thumbnails/projects.svg")$thumbnail == "images/thumbnails/projects.svg")
+stopifnot(thumb("https://example.com/a.jpg")$thumbnail == "https://example.com/a.jpg")
+stopifnot(fails(thumb("images/missing.jpg")), fails(thumb("images/thumbnails/Projects.svg")))
 
 # Order, drafts and empty folders.
 dir <- tempfile()

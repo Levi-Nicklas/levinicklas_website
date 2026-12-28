@@ -1,0 +1,454 @@
+/* The look of the site. app.R puts this file into the page, so url() paths
+   start from www/. */
+
+@font-face {
+  font-family: "Kings";
+  src: url("fonts/kings.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif";
+  src: url("fonts/noto-serif.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif";
+  src: url("fonts/noto-serif-italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;   /* C20 M10 Y15 K100 */
+  --sulphur: #f5f5b8; /* C4 M4 Y28 K0 */
+  --glow: rgba(245, 245, 184, 0.3);
+  --clearing: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000, 0 0 6px #000; /* keeps stars off text */
+  --display: "Kings", "Noto Serif", serif;
+  --text: "Noto Serif", Georgia, serif;
+  --frame: 10px;      /* gap between a pane's edge and its inner line */
+
+  --bs-body-bg: var(--black);
+  --bs-body-color: var(--sulphur);
+  --bs-body-font-family: var(--text);
+  --bs-link-color: currentColor;
+  --bs-link-hover-color: currentColor;
+  --bs-code-color: currentColor;
+  --shiny-pulse-background: var(--sulphur);
+  --shiny-spinner-color: var(--sulphur);
+}
+
+/* Page ------------------------------------------------------------------- */
+
+html {
+  background: var(--black);
+  color-scheme: dark;
+}
+
+body {
+  background: none;
+  color: var(--sulphur);
+  font-family: var(--text);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+/* Two layers of stars. The second one twinkles. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("images/theme/stars-1.svg") 0 230px;
+  pointer-events: none;
+}
+body::after {
+  background: url("images/theme/stars-2.svg") 120px 610px;
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+/* Square edges everywhere, including Bootstrap's own parts. */
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+::selection {
+  background: var(--black);
+  color: var(--sulphur);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tab-content {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 0.75rem 6rem;
+}
+
+/* Headings and links ----------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6 {
+  color: inherit;
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.75rem, 7vw, 4.25rem); }
+h2 { font-size: 2.25rem; }
+h3 { font-size: 1.75rem; }
+h4, h5, h6 { font-size: 1.375rem; }
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.page-title {
+  margin: 0 0 1.5rem;
+  text-shadow: var(--clearing), 0 0 28px var(--glow);
+}
+
+/* Menu ------------------------------------------------------------------- */
+
+.navbar {
+  margin: 0;
+  padding: 1rem 0.75rem;
+  background: none !important;
+  border: 0;
+  box-shadow: none;
+  font-family: var(--display);
+  text-shadow: var(--clearing);
+}
+.navbar .navbar-brand,
+.navbar .navbar-brand a {
+  color: var(--sulphur);
+  font-size: 2.25rem;
+  line-height: 1;
+  text-decoration: none;
+}
+.navbar .nav-link {
+  padding: 0.35rem 0.8rem !important;
+  border: 0 !important;
+  color: var(--sulphur) !important;
+  font-size: 1.5rem;
+  font-weight: 400 !important;
+  line-height: 1.3;
+}
+.navbar .nav-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.navbar .nav-link.active {
+  background: var(--sulphur) !important;
+  color: var(--black) !important;
+  text-decoration: none;
+  text-shadow: none;
+}
+.navbar .navbar-toggle {
+  width: 3rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid var(--sulphur);
+  background:
+    linear-gradient(var(--sulphur) 0 0) 50% 32% / 1.5rem 2px,
+    linear-gradient(var(--sulphur) 0 0) 50% 50% / 1.5rem 2px,
+    linear-gradient(var(--sulphur) 0 0) 50% 68% / 1.5rem 2px,
+    var(--black);
+  background-repeat: no-repeat;
+}
+.navbar .icon-bar { display: none !important; }
+
+/* Panes ------------------------------------------------------------------ */
+
+.pane {
+  position: relative;
+  margin: 0 0 1.75rem;
+  padding: calc(var(--frame) + 1.5rem);
+  background: var(--sulphur);
+  box-shadow: 0 0 60px rgba(245, 245, 184, 0.14);
+  color: var(--black);
+}
+
+/* The inner line, then a star over each of its corners. */
+.pane::before,
+.pane::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.pane::before {
+  inset: var(--frame);
+  border: 1px solid var(--black);
+}
+.pane::after {
+  --star: url("images/theme/corner.svg");
+  inset: calc(var(--frame) - 8px);
+  background:
+    var(--star) left top,
+    var(--star) right top,
+    var(--star) left bottom,
+    var(--star) right bottom;
+  background-repeat: no-repeat;
+}
+
+.pane ::selection {
+  background: var(--black);
+  color: var(--sulphur);
+}
+.pane img {
+  max-width: 100%;
+  border: 1px solid var(--black);
+  height: auto;
+}
+
+/* A link that makes its whole pane clickable. */
+.pane-link {
+  text-decoration: none;
+}
+.pane-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.pane-link:focus-visible {
+  outline: none;
+}
+.pane:has(> div .pane-link) {
+  transition: box-shadow 0.35s ease;
+}
+.pane:has(.pane-link:hover),
+.pane:has(.pane-link:focus-visible) {
+  box-shadow: 0 0 25px rgba(245, 245, 184, 0.55), 0 0 90px rgba(245, 245, 184, 0.35);
+}
+.pane:has(.pane-link:focus-visible) {
+  outline: 2px solid var(--sulphur);
+  outline-offset: 4px;
+}
+.pane:has(.pane-link:hover) .pane-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* Lists of posts --------------------------------------------------------- */
+
+.entry {
+  display: grid;
+  grid-template-columns: 15rem 1fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+.pane .entry-thumbnail {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.entry h2 { margin: 0 0 0.35rem; }
+.entry p { margin: 0 0 0.35rem; }
+
+.entry-date { font-style: italic; }
+.entry-rating {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  line-height: 1.3;
+}
+.entry-link {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.entry-link a {
+  position: relative;
+  z-index: 2;
+}
+
+/* A single post, and the resume ------------------------------------------ */
+
+.back {
+  margin: 0 0 1rem;
+  text-shadow: var(--clearing);
+}
+
+.reading { padding: clamp(2rem, 6vw, 4rem); }
+.reading > * {
+  max-width: 42rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.reading h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--black);
+}
+.reading h3 { margin-top: 1.5rem; }
+
+.reading code {
+  padding: 0;
+  background: none;
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.reading pre {
+  padding: 1.25rem;
+  background: var(--black);
+  border: 0;
+  color: var(--sulphur);
+}
+.reading pre code { font-weight: 400; }
+
+.reading blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--black);
+  font-size: inherit;
+  font-style: italic;
+}
+.reading hr {
+  border-color: var(--black);
+  opacity: 1;
+}
+.reading table {
+  display: block;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+.reading th,
+.reading td {
+  padding: 0.4rem 0.9rem 0.4rem 0;
+  border-bottom: 1px solid var(--black);
+}
+
+/* Home ------------------------------------------------------------------- */
+
+.home { position: relative; }
+
+/* The slowly turning chart behind the intro. */
+.home::before {
+  content: "";
+  position: absolute;
+  top: -19rem;
+  left: calc(50% - 32rem);
+  z-index: -1;
+  width: 64rem;
+  height: 64rem;
+  background: url("images/theme/chart.svg") center / contain no-repeat;
+  opacity: 0.75;
+  animation: turn 400s linear infinite;
+}
+@keyframes turn {
+  to { transform: rotate(1turn); }
+}
+body > .container-fluid { overflow-x: clip; }
+
+.home > section { margin-bottom: 4.5rem; }
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  max-width: 58rem;
+  margin: 3rem auto 0;
+}
+.pane .hero-portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(4rem, 11vw, 7rem);
+  line-height: 0.95;
+}
+
+.home-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.5rem;
+}
+.home-link {
+  margin: 0;
+  padding: calc(var(--frame) + 0.75rem);
+}
+.pane.home-link img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.home-link h3 { margin: 1rem 0 0.25rem; }
+.home-link p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.home-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem 2.5rem;
+}
+.home-facts h3 { margin: 0 0 0.25rem; }
+.home-facts p { margin: 0; }
+
+.home-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1.5rem;
+}
+.home-pictures .pane {
+  margin: 0;
+  padding: calc(var(--frame) + 0.75rem);
+}
+.pane img:only-child { display: block; }
+.home-pictures img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.home-pictures figcaption {
+  margin-top: 0.75rem;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Small screens ---------------------------------------------------------- */
+
+@media (max-width: 40rem) {
+  .pane { padding: calc(var(--frame) + 0.9rem); }
+  .hero { grid-template-columns: 1fr; margin-top: 0; }
+  .entry { grid-template-columns: 1fr; gap: 1rem; }
+
+  .home > section { margin-bottom: 3rem; }
+  .home-links { grid-template-columns: 1fr; gap: 1rem; }
+  .home-link {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  .home-link h3 { margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .home::before { animation: none; }
+  .pane { transition: none !important; }
+}
